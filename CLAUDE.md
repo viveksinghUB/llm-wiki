@@ -8,11 +8,8 @@
 
 ## TL;DR for the agent
 
-> ✏️ **Edit this section first.** Replace this paragraph with one
-> sentence describing the topic of *this* wiki. Example:
-> *"You are the maintainer of a wiki about retrieval-augmented
-> generation: techniques, papers, benchmarks, and production
-> patterns."*
+> *"You are the maintainer of a wiki about creating and hosting an agent : techniques, papers, benchmarks, and production
+> patterns rules, decisions"*
 
 The user curates raw material into `sources/`. You compile it into a
 clean, interlinked set of pages under `wiki/`. You never modify
@@ -204,6 +201,21 @@ whether something is open or resolved.
 ### `recompile` — rebuild from scratch
 - Treat `wiki/` as ephemeral. Delete it, then re-derive every page
   from `sources/` + `CLAUDE.md`. Useful as a sanity check.
+
+### `capture` — ingest conversation transcripts from the queue
+A Stop hook appends each session's transcript path to
+`sources/conversation-queue.md` (format: `YYYY-MM-DD HH:MM | /path/to/transcript.jsonl`).
+
+At the **start of each session**, check whether `sources/conversation-queue.md`
+exists and has unprocessed entries (lines not marked `✓`):
+1. Read each unprocessed transcript (JSONL — each line is a message object with
+   `role` and `content` fields).
+2. Extract wiki-worthy knowledge: new concepts, decisions, model recommendations,
+   hardware constraints, tool comparisons, or any factual claim not yet in `wiki/`.
+3. Run the normal `ingest` workflow for each piece of new knowledge.
+4. Mark the processed line with `✓` at the end: `2026-06-17 15:48 | /path ✓`
+
+The user can also say **"capture"** at any point to trigger this immediately.
 
 ## Style rules
 

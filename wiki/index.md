@@ -9,13 +9,17 @@ auto-generated lists by category, see each section's `README.md`.
 - [[log]] — what changed and when
 
 ## Concepts
-*(empty — populate as you ingest sources)*
+- [[concepts/rag]] — Retrieval-Augmented Generation
+- [[concepts/lora-fine-tuning]] — parameter-efficient fine-tuning with LoRA
+- [[concepts/continuous-batching]] — GPU inference scheduling via vLLM
+- [[concepts/kv-cache]] — attention cache memory management and quantization
+- [[concepts/mlx-inference]] — Apple Silicon alternative to vLLM, OpenAI-compatible server
 
 ## Entities
-*(empty)*
+- [[entities/gemma-4]] — Google's open-weight local model family
 
 ## Syntheses
-*(empty)*
+- [[syntheses/production-llm-agent-architecture]] — fine-tuning + RAG + batching = production agent
 
 ## Comparisons
 *(empty)*
